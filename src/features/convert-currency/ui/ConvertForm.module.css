@@ -132,3 +132,19 @@
   color: var(--accent-text);
   border-color: var(--accent);
 }
+
+.copy {
+  margin-left: auto;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.copy:hover {
+  color: var(--accent-text);
+  border-color: var(--accent);
+}

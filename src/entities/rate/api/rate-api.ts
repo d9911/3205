@@ -1,5 +1,5 @@
 import { baseApi } from '@/shared/api';
-import { RATES_URL } from '@/shared/config';
+import { RATE_CACHE_SECONDS, RATES_URL } from '@/shared/config';
 
 import type { UsdRate } from '../model/types';
 
@@ -9,6 +9,7 @@ type CbrDaily = { Date: string; PreviousDate: string; Valute: Record<string, Cbr
 const rateApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     getUsdRate: build.query<UsdRate, void>({
+      keepUnusedDataFor: RATE_CACHE_SECONDS,
       query: () => RATES_URL,
       transformResponse: (data: CbrDaily): UsdRate => {
         const usd = data.Valute.USD;

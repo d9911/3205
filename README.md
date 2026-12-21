@@ -20,12 +20,13 @@
 
 ## Features
 
-- **Plain-language input.** `15 usd in rub`, `15,5 руб в usd`, `1 000 $`, `99.90 rub to usd`. A bare number counts as the foreign currency.
-- **Today’s rate page.** `1 USD = 83.29 RUB`, the change since the previous day and the date of the Central Bank quote.
+- **Plain-language input.** `15 usd in rub`, `15,5 руб в usd`, `1 000 $`, `rub usd 100`. A bare number counts as the foreign currency.
+- **Shareable results.** The query lives in the URL (`#/?q=15+usd+in+rub`), so you can send a link and the Back button works. A Copy button puts the result on the clipboard.
+- **Today’s rate page.** the dollar rate, the change since the previous day and the date of the Central Bank quote.
 - **Base currency from the browser language**, as the original task asked: Russian browsers get rubles, everything else gets dollars.
 - **Light and dark themes.** Follows the system on the first visit, remembers your choice, no flash on load.
 - **English and Russian interface** with a switcher in the header.
-- **Honest states.** Loading, an error with a retry button and a 404 page.
+- **Clear states.** Loading, an error with a retry button, a 404 page and an error screen instead of a blank page if something crashes. The rate refetches when you come back to the tab.
 - **Installable PWA.** Add it to the home screen or dock; the app shell and the last loaded rate work offline.
 - **Accessible.** Keyboard first, visible focus, a skip link, live region for results, AA contrast, works from 320 px.
 
@@ -37,8 +38,8 @@
 | Data | Redux Toolkit with RTK Query (caching, loading and error states) |
 | Routing | React Router, hash history for GitHub Pages |
 | Build | Vite, vite-plugin-pwa (Workbox) |
-| Quality | ESLint (flat config, FSD import boundaries), Prettier, Steiger |
-| CI/CD | GitHub Actions: typecheck, lint, build, deploy to Pages |
+| Quality | ESLint (flat config, FSD import boundaries), Prettier, Steiger, Vitest |
+| CI/CD | GitHub Actions: typecheck, lint, test, build, deploy to Pages |
 | Rates | [cbr-xml-daily.ru](https://www.cbr-xml-daily.ru/), a JSON mirror of the Central Bank of Russia |
 
 ## Architecture
@@ -54,6 +55,13 @@ src/
 ├── entities/   rate: RTK Query endpoint, conversion math, RateGate
 └── shared/     api, config, i18n, lib (query parser, formatting), ui
 ```
+
+### Why it is built this way
+
+- **RTK Query** gives caching, loading and error states, a request timeout and refetch on focus without hand-written reducers.
+- **Hash routing.** GitHub Pages has no server fallback, so `/rates` opened directly would be a 404. With `#/rates` every link works.
+- **No i18n library.** Two languages and forty strings fit in one typed file; a missing key is a type error.
+- **Feature profiles.** `VITE_FEATURE_PROFILE=production|development` (default `production`) picks a column in `src/shared/config/features.ts`. Turning a feature off hides it and keeps the code. Vite inlines the value, so a change needs a rebuild.
 
 ## Quick start
 
@@ -71,6 +79,7 @@ npm run dev
 | `npm run preview` | Serve the production build |
 | `npm run typecheck` | TypeScript only |
 | `npm run lint` | ESLint and Steiger (FSD rules) |
+| `npm test` | Vitest, runs once |
 | `npm run format` | Prettier and ESLint autofix |
 
 ## History

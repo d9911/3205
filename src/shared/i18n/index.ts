@@ -11,17 +11,19 @@ const en = {
   skip: 'Skip to content',
 
   'converter.title': 'Convert in one line',
-  'converter.lead': 'Type an amount and two currencies, then press Enter.',
+  'converter.lead': 'Write it the way you would say it, like “15 usd in rub”, and press Enter.',
   'converter.label': 'What to convert',
   'converter.placeholder': '15 usd in rub',
   'converter.submit': 'Convert',
   'converter.examples': 'Try:',
   'converter.swap': 'Swap direction',
-  'converter.hint': 'Without a currency the number counts as {currency}.',
+  'converter.copy': 'Copy',
+  'converter.copied': 'Copied',
+  'converter.hint': 'Just a number? I’ll treat it as {currency}.',
   'converter.error.empty': 'Type something like “15 usd in rub”.',
-  'converter.error.amount': 'Start with a positive number, for example “15 usd in rub”.',
-  'converter.error.currency': 'Only US dollars and Russian rubles are supported: usd, $, rub, ₽.',
-  'converter.error.same': 'Pick two different currencies.',
+  'converter.error.amount': 'I need an amount here, for example “15 usd in rub” or “rub usd 100”.',
+  'converter.error.currency': 'I only know dollars and rubles so far: usd, $, rub, ₽.',
+  'converter.error.same': 'That’s the same currency twice. Try “usd in rub”.',
   'converter.rateNote': 'at the CBR rate of {date}',
 
   'rates.title': 'Today’s rate',
@@ -30,12 +32,14 @@ const en = {
   'rates.change': 'vs. {date}',
 
   'state.loading': 'Loading today’s rate…',
-  'state.error': 'Could not load the exchange rate. Check your connection and try again.',
+  'state.error': 'The Central Bank rate didn’t load. Check your connection and try again.',
   'state.retry': 'Try again',
 
   'notFound.title': 'Page not found',
   'notFound.text': 'There is nothing at this address.',
   'notFound.back': 'Back to the converter',
+  'crash.title': 'Something broke',
+  'crash.text': 'The page hit an error. Reload it, and if that does not help, try again later.',
 
   'footer.source': 'Rates: Central Bank of Russia via cbr-xml-daily.ru',
 };
@@ -53,17 +57,19 @@ const ru: Messages = {
   skip: 'Перейти к содержимому',
 
   'converter.title': 'Конвертация в одну строку',
-  'converter.lead': 'Напишите сумму и две валюты и нажмите Enter.',
+  'converter.lead': 'Напишите как говорите, например «15 usd in rub», и нажмите Enter.',
   'converter.label': 'Что конвертировать',
   'converter.placeholder': '15 usd in rub',
   'converter.submit': 'Перевести',
   'converter.examples': 'Например:',
   'converter.swap': 'Поменять направление',
-  'converter.hint': 'Число без валюты считается в {currency}.',
+  'converter.copy': 'Скопировать',
+  'converter.copied': 'Скопировано',
+  'converter.hint': 'Только число? Тогда считаю, что это {currency}.',
   'converter.error.empty': 'Напишите что-нибудь вроде «15 usd in rub».',
-  'converter.error.amount': 'Начните с положительного числа, например «15 usd in rub».',
-  'converter.error.currency': 'Поддерживаются только доллары и рубли: usd, $, rub, руб, ₽.',
-  'converter.error.same': 'Выберите две разные валюты.',
+  'converter.error.amount': 'Не вижу суммы. Попробуйте «15 usd in rub» или «rub usd 100».',
+  'converter.error.currency': 'Пока я знаю только доллары и рубли: usd, $, rub, руб, ₽.',
+  'converter.error.same': 'Валюта указана дважды. Попробуйте «usd в rub».',
   'converter.rateNote': 'по курсу ЦБ на {date}',
 
   'rates.title': 'Курс на сегодня',
@@ -72,12 +78,14 @@ const ru: Messages = {
   'rates.change': 'к {date}',
 
   'state.loading': 'Загружаю курс…',
-  'state.error': 'Не удалось загрузить курс. Проверьте подключение и попробуйте ещё раз.',
+  'state.error': 'Курс ЦБ не загрузился. Проверьте интернет и попробуйте ещё раз.',
   'state.retry': 'Повторить',
 
   'notFound.title': 'Страница не найдена',
   'notFound.text': 'По этому адресу ничего нет.',
   'notFound.back': 'К конвертеру',
+  'crash.title': 'Что-то сломалось',
+  'crash.text': 'На странице случилась ошибка. Обновите её, а если не поможет, загляните позже.',
 
   'footer.source': 'Курсы: Центробанк РФ через cbr-xml-daily.ru',
 };

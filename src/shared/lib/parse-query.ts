@@ -12,12 +12,16 @@ const CONNECTORS = new Set(['in', 'to', 'into', 'as', 'в', 'во', 'на', '=',
 const toCurrency = (word: string) => ALIASES.find(([re]) => re.test(word))?.[1];
 
 /**
- * Reads queries like "15 usd in rub", "15,5 руб в usd", "1 000 $".
+ * Reads queries like "15 usd in rub", "15,5 руб в usd", "1 000 $", "rub usd 100".
  * With no currency, the amount is foreign money converted into `base`.
  */
 export function parseQuery(input: string, base: Currency): ParsedQuery {
-  const text = input.trim().toLowerCase();
+  let text = input.trim().toLowerCase();
   if (!text) return { ok: false, error: 'empty' };
+
+  // "rub usd 100", "$100": move a trailing number to the front.
+  const trailing = text.match(/^(\D+?)\s*(\d[\d\s]*(?:[.,]\d+)?)$/);
+  if (trailing) text = `${trailing[2]} ${trailing[1]}`;
 
   const match = text.match(/^(\d[\d\s]*(?:[.,]\d+)?)(.*)$/);
   if (!match) return { ok: false, error: 'amount' };

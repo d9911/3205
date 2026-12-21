@@ -21,7 +21,7 @@
 ## Funciones
 
 - **Consultas en texto normal.** `15 usd in rub`, `15,5 руб в usd`, `1 000 $`, `99.90 rub to usd`. Un número sin moneda se toma en la moneda extranjera.
-- **Página del tipo de cambio.** `1 USD = 83.29 RUB`, la variación respecto al día anterior y la fecha de la cotización del Banco Central.
+- **Página del tipo de cambio.** el tipo del dólar, la variación respecto al día anterior y la fecha de la cotización del Banco Central.
 - **Moneda base según el idioma del navegador**, como pedía la tarea original: los navegadores en ruso reciben rublos y el resto, dólares.
 - **Temas claro y oscuro.** Sigue al sistema en la primera visita, recuerda tu elección y no parpadea al cargar.
 - **Interfaz en inglés y ruso** con un selector en la cabecera.

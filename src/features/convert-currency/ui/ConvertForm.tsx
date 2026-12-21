@@ -1,15 +1,17 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
+import { useSearchParams } from 'react-router';
 
 import { convert, rateFor, type UsdRate } from '@/entities/rate';
+import { featureEnabled } from '@/shared/config';
 import { useLocale, useT, type MessageKey } from '@/shared/i18n';
 import { formatDate, formatMoney, parseQuery } from '@/shared/lib';
 import { Icon } from '@/shared/ui';
 
+import { COPIED_FLASH_MS, EXAMPLES, QUERY_PARAM, SMALL_AMOUNT } from '../config/constants';
+
 import s from './ConvertForm.module.css';
 
 import type { Currency } from '@/shared/config';
-
-const EXAMPLES = ['15 usd in rub', '1 000 руб в usd', '250 $', '99.90 rub to usd'];
 
 type Props = { rate: UsdRate; base: Currency };
 
@@ -17,21 +19,46 @@ export function ConvertForm({ rate, base }: Props) {
   const t = useT();
   const locale = useLocale();
   const id = useId();
-  const [text, setText] = useState('');
-  const [submitted, setSubmitted] = useState<string | null>(null);
+  const [params, setParams] = useSearchParams();
+  const [localQuery, setLocalQuery] = useState<string | null>(null);
+  const submitted = featureEnabled('shareQuery') ? params.get(QUERY_PARAM) : localQuery;
+  const [text, setText] = useState(submitted ?? '');
+  const [shown, setShown] = useState(submitted);
+  const [copied, setCopied] = useState(false);
+
+  // Back/Forward changes the query in the URL: show it in the input too.
+  if (shown !== submitted) {
+    setShown(submitted);
+    setText(submitted ?? '');
+  }
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), COPIED_FLASH_MS);
+    return () => clearTimeout(timer);
+  }, [copied]);
 
   const parsed = submitted === null ? null : parseQuery(submitted, base);
 
   const run = (value: string) => {
     setText(value);
-    setSubmitted(value);
+    if (featureEnabled('shareQuery')) setParams({ [QUERY_PARAM]: value });
+    else setLocalQuery(value);
   };
 
   const swap = () => {
     if (parsed?.ok) run(`${parsed.amount} ${parsed.to.toLowerCase()} in ${parsed.from.toLowerCase()}`);
   };
 
-  const money = (value: number, currency: Currency) => formatMoney(value, currency, locale, value !== 0 && Math.abs(value) < 1 ? 4 : 2);
+  const money = (value: number, currency: Currency) => formatMoney(value, currency, locale, value !== 0 && Math.abs(value) < SMALL_AMOUNT ? 4 : 2);
+
+  const result = parsed?.ok ? `${money(parsed.amount, parsed.from)} = ${money(convert(parsed.amount, parsed.from, parsed.to, rate.rubPerUsd), parsed.to)}` : '';
+  const copy = () => {
+    navigator.clipboard.writeText(result).then(
+      () => setCopied(true),
+      () => {}, // no clipboard permission: the result is still on screen
+    );
+  };
 
   return (
     <div className={s.root}>
@@ -84,6 +111,11 @@ export function ConvertForm({ rate, base }: Props) {
                 {money(1, parsed.from)} = {money(rateFor(parsed.from, parsed.to, rate.rubPerUsd), parsed.to)} ·{' '}
                 {t('converter.rateNote', { date: formatDate(rate.date, locale) })}
               </span>
+              {featureEnabled('copyResult') && (
+                <button type='button' className={s.copy} onClick={copy} aria-live='polite'>
+                  {t(copied ? 'converter.copied' : 'converter.copy')}
+                </button>
+              )}
               <button type='button' className={s.swap} onClick={swap} aria-label={t('converter.swap')} title={t('converter.swap')}>
                 <Icon name='swap' size={18} />
               </button>
