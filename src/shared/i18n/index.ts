@@ -57,7 +57,7 @@ const ru: Messages = {
   skip: 'Перейти к содержимому',
 
   'converter.title': 'Конвертация в одну строку',
-  'converter.lead': 'Напишите как говорите, например «15 usd in rub», и нажмите Enter.',
+  'converter.lead': 'Напишите, как говорите, например «15 usd in rub», и нажмите Enter.',
   'converter.label': 'Что конвертировать',
   'converter.placeholder': '15 usd in rub',
   'converter.submit': 'Перевести',

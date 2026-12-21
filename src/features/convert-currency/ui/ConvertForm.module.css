@@ -107,6 +107,7 @@
 
 .meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
@@ -131,6 +132,11 @@
 .swap:hover {
   color: var(--accent-text);
   border-color: var(--accent);
+}
+
+.meta > span {
+  /* On phones the rate note takes its own line and the buttons move below it. */
+  flex: 1 1 16rem;
 }
 
 .copy {
